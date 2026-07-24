@@ -2,8 +2,8 @@
     <div class="container my-auto">
         <div class="copyright text-center my-auto">
             <span>
-                &copy; {{ date('Y') }} <strong>Simahaswa</strong>
-                &mdash; Sistem Informasi Manajemen Mahasiswa
+                &copy; {{ date('Y') }} <strong>PetCare</strong>
+                &mdash; Sistem Manajemen Klinik Hewan
             </span>
         </div>
     </div>

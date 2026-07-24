@@ -5,66 +5,62 @@
 
 @section('content')
 
-    {{-- Baris Kartu Statistik --}}
     <div class="row">
 
-        {{-- Kartu: Total Prodi --}}
         <div class="col-xl-4 col-md-6 mb-4">
             <div class="card border-left-info shadow h-100 py-2">
                 <div class="card-body">
                     <div class="row no-gutters align-items-center">
                         <div class="col mr-2">
                             <div class="text-xs font-weight-bold text-info text-uppercase mb-1">
-                                Total Program Studi
+                                Total Layanan
                             </div>
                             <div class="h5 mb-0 font-weight-bold text-gray-800">
-                                {{-- {{ $totalProdi }} --}}0
+                                {{ $totalServices }}
                             </div>
                         </div>
                         <div class="col-auto">
-                            <i class="fas fa-university fa-2x text-gray-300"></i>
+                            <i class="fas fa-stethoscope fa-2x text-gray-300"></i>
                         </div>
                     </div>
                 </div>
             </div>
         </div>
 
-        {{-- Kartu: Total Mahasiswa --}}
         <div class="col-xl-4 col-md-6 mb-4">
             <div class="card border-left-primary shadow h-100 py-2">
                 <div class="card-body">
                     <div class="row no-gutters align-items-center">
                         <div class="col mr-2">
                             <div class="text-xs font-weight-bold text-primary text-uppercase mb-1">
-                                Total Mahasiswa
+                                Total Hewan
                             </div>
                             <div class="h5 mb-0 font-weight-bold text-gray-800">
-                                {{-- {{ $totalMahasiswa }} --}}0
+                                {{ $totalPets }}
                             </div>
                         </div>
                         <div class="col-auto">
-                            <i class="fas fa-users fa-2x text-gray-300"></i>
+                            <i class="fas fa-paw fa-2x text-gray-300"></i>
                         </div>
                     </div>
                 </div>
             </div>
         </div>
 
-        {{-- Kartu: Total Nilai --}}
         <div class="col-xl-4 col-md-6 mb-4">
             <div class="card border-left-success shadow h-100 py-2">
                 <div class="card-body">
                     <div class="row no-gutters align-items-center">
                         <div class="col mr-2">
                             <div class="text-xs font-weight-bold text-success text-uppercase mb-1">
-                                Total Data Nilai
+                                Total Janji Temu
                             </div>
                             <div class="h5 mb-0 font-weight-bold text-gray-800">
-                                {{-- {{ $totalNilai }} --}}0
+                                {{ $totalAppointments }}
                             </div>
                         </div>
                         <div class="col-auto">
-                            <i class="fas fa-chart-bar fa-2x text-gray-300"></i>
+                            <i class="fas fa-calendar-check fa-2x text-gray-300"></i>
                         </div>
                     </div>
                 </div>
@@ -73,16 +69,12 @@
 
     </div>
 
-    {{-- Tabel Mahasiswa Terbaru --}}
     <div class="card shadow mb-4">
         <div class="card-header py-3 d-flex justify-content-between align-items-center">
             <h6 class="m-0 font-weight-bold text-primary">
-                <i class="fas fa-users mr-2"></i>Mahasiswa Terbaru
+                <i class="fas fa-paw mr-2"></i>Hewan Terbaru
             </h6>
-            {{-- <a href="{{ route('mahasiswa.index') }}" class="btn btn-sm btn-primary">
-                Lihat Semua
-            </a> --}}
-            <a href="#" class="btn btn-sm btn-primary">
+            <a href="{{ route('pets.index') }}" class="btn btn-sm btn-primary">
                 Lihat Semua
             </a>
         </div>
@@ -91,37 +83,32 @@
                 <table class="table table-bordered table-hover">
                     <thead class="thead-light">
                         <tr>
-                            <th>NIM</th>
+                            <th>Kode</th>
                             <th>Nama</th>
-                            <th>Program Studi</th>
-                            <th>Angkatan</th>
+                            <th>Jenis</th>
+                            <th>Layanan</th>
                             <th>Status</th>
                         </tr>
                     </thead>
                     <tbody>
-                        @forelse($mahasiswaTerbaru as $mhs)
+                        @forelse($petTerbaru as $pet)
                             <tr>
-                                <td>{{ $mhs->nim }}</td>
-                                <td>{{ $mhs->nama }}</td>
-                                <td>{{ $mhs->prodi->nama_prodi ?? '-' }}</td>
-                                <td>{{ $mhs->angkatan }}</td>
+                                <td>{{ $pet->pet_code }}</td>
                                 <td>
-                                    <span
-                                        class="badge badge-{{ $mhs->status === 'aktif'
-                                            ? 'success'
-                                            : ($mhs->status === 'cuti'
-                                                ? 'warning'
-                                                : ($mhs->status === 'lulus'
-                                                    ? 'info'
-                                                    : 'danger')) }}">
-                                        {{ ucfirst($mhs->status) }}
+                                    <a href="{{ route('pets.show', $pet) }}">{{ $pet->nama }}</a>
+                                </td>
+                                <td>{{ $pet->jenis_hewan }}</td>
+                                <td>{{ $pet->service->nama_layanan ?? '-' }}</td>
+                                <td>
+                                    <span class="badge badge-{{ $pet->status === 'Sehat' ? 'success' : ($pet->status === 'Rawat Inap' ? 'danger' : 'warning') }}">
+                                        {{ $pet->status }}
                                     </span>
                                 </td>
                             </tr>
                         @empty
                             <tr>
                                 <td colspan="5" class="text-center text-muted">
-                                    Belum ada data mahasiswa.
+                                    Belum ada data hewan peliharaan.
                                 </td>
                             </tr>
                         @endforelse
